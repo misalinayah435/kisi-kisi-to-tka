@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisi-Kisi Soal Try Out / TKA SD/MI 2027 - ZenCBT</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations for Entry & Transitions */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseSubtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .animate-enter {
+            opacity: 0;
+            animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-100 { animation-delay: 80ms; }
+        .delay-200 { animation-delay: 160ms; }
+        .delay-300 { animation-delay: 240ms; }
+
+        /* Item row/card staggered animation */
+        .item-animate {
+            opacity: 0;
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-table {
+                display: block !important;
+            }
+            .mobile-cards-container {
+                display: none !important;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #e2e8f0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900 min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Brand Bar -->
+    <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 animate-enter">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200 shrink-0">
+                    <!-- Document / Grid Icon -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-slate-900 text-base sm:text-lg tracking-tight">Kisi-Kisi TKA SD/MI 2027</span>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200/80">
+                            ZenCBT
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 hidden sm:block">Pemetaan Kompetensi & Indikator Asesmen</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Desktop & Mobile) -->
+            <div class="flex items-center gap-2 no-print">
+                <button onclick="window.print()" title="Cetak atau Simpan PDF" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] transition-all shadow-xs">
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    <span class="hidden md:inline">Cetak / PDF</span>
+                </button>
+                <button onclick="downloadHTML()" title="Unduh file index.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 active:scale-[0.98] transition-all shadow-xs">
+                    <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span class="hidden sm:inline">Unduh HTML</span>
+                    <span class="sm:hidden">HTML</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Subject Tabs Navigation -->
+        <section aria-label="Pilihan Mata Pelajaran" class="animate-enter delay-100 no-print">
+            <div class="inline-flex p-1.5 bg-slate-200/70 rounded-2xl border border-slate-200/80 w-full sm:w-auto">
+                <!-- Active Tab: Bahasa Indonesia -->
+                <button id="tab-bindo" type="button" aria-selected="true"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-indigo-700 shadow-sm ring-1 ring-slate-900/5 transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <span>Bahasa Indonesia</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        30 Soal
+                    </span>
+                </button>
+
+                <!-- Inactive / Disabled Tab: Matematika -->
+                <button id="tab-mtk" type="button" aria-disabled="true" onclick="handleMathTabClick()"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:text-slate-600 transition-all cursor-not-allowed opacity-75 select-none group relative">
+                    <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-500 transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span>Matematika</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200/90 text-slate-600">
+                        Segera Hadir
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Header & Summary Card -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs animate-enter delay-200">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <!-- Title & Metadata -->
+                <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                            Kode Bank Soal: IO-TKA-BINDO
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">
+                            Jenjang SD/MI • Tahun 2027
+                        </span>
+                    </div>
+                    <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                        Kisi-Kisi Soal Try Out / TKA Bahasa Indonesia
+                    </h1>
+                    <p class="text-sm text-slate-500 max-w-2xl leading-relaxed">
+                        Distribusi kompetensi literasi membaca mencakup Teks Informasi, Teks Non-Linear (Poster & Grafik), dan Teks Fiksi dalam format evaluasi ZenCBT.
+                    </p>
+                </div>
+
+                <!-- Summary Pills Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 shrink-0">
+                    <!-- Total Soal -->
+                    <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-3 flex flex-col justify-between">
+                        <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Soal</span>
+                        <div class="mt-1 flex items-baseline gap-1.5">
+                            <span class="font-display text-xl sm:text-2xl font-bold text-slate-900">30</span>
+                            <span class="text-xs text-slate-500">butir</span>
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Ganda -->
+                    <div class="bg-blue-50/60 border border-blue-100 rounded-xl p-3 flex flex-col justify-between">
+                        <div class="flex items-center gap-1.5 text-blue-700">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="9" />
+                                <circle cx="12" cy="12" r="4" fill="currentColor" />
+                            </svg>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider">PG Tunggal</span>
+                        </div>
+                        <div class="mt-1 flex items-baseline gap-1.5">
+                            <span class="font-display text-xl sm:text-2xl font-bold text-blue-900">16</span>
+                            <span class="text-xs text-blue-600/80">soal</span>
+                        </div>
+                    </div>
+
+                    <!-- PG Kompleks -->
+                    <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 flex flex-col justify-between">
+                        <div class="flex items-center gap-1.5 text-indigo-700">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider">PG Kompleks</span>
+                        </div>
+                        <div class="mt-1 flex items-baseline gap-1.5">
+                            <span class="font-display text-xl sm:text-2xl font-bold text-indigo-900">7</span>
+                            <span class="text-xs text-indigo-600/80">soal</span>
+                        </div>
+                    </div>
+
+                    <!-- Benar / Salah -->
+                    <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 flex flex-col justify-between">
+                        <div class="flex items-center gap-1.5 text-emerald-700">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider">Benar/Salah</span>
+                        </div>
+                        <div class="mt-1 flex items-baseline gap-1.5">
+                            <span class="font-display text-xl sm:text-2xl font-bold text-emerald-900">7</span>
+                            <span class="text-xs text-emerald-600/80">soal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Filter & Search Controls -->
+            <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between no-print">
+                <!-- Filter Pills by Question Type -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar" role="group" aria-label="Filter Jenis Soal">
+                    <button type="button" data-filter-type="ALL" onclick="setTypeFilter('ALL')"
+                        class="filter-type-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-all shrink-0 cursor-pointer">
+                        Semua (30)
+                    </button>
+                    <button type="button" data-filter-type="PG" onclick="setTypeFilter('PG')"
+                        class="filter-type-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-700 transition-all shrink-0 flex items-center gap-1.5 cursor-pointer">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        Pilihan Ganda (16)
+                    </button>
+                    <button type="button" data-filter-type="PGK" onclick="setTypeFilter('PGK')"
+                        class="filter-type-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all shrink-0 flex items-center gap-1.5 cursor-pointer">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                        PG Kompleks (7)
+                    </button>
+                    <button type="button" data-filter-type="MATRIKS" onclick="setTypeFilter('MATRIKS')"
+                        class="filter-type-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition-all shrink-0 flex items-center gap-1.5 cursor-pointer">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Benar / Salah (7)
+                    </button>
+                </div>
+
+                <!-- Difficulty Filter & Search Box -->
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <!-- Difficulty Dropdown -->
+                    <div class="relative">
+                        <select id="difficulty-filter" onchange="applyFilters()" aria-label="Filter Tingkat Kesulitan"
+                            class="w-full sm:w-40 appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl px-3.5 py-2.5 pr-8 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all cursor-pointer">
+                            <option value="ALL">Semua Level</option>
+                            <option value="Mudah">Level: Mudah</option>
+                            <option value="Sedang">Level: Sedang</option>
+                        </select>
+                        <svg class="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative flex-1 sm:w-64">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input id="search-input" type="text" oninput="applyFilters()" placeholder="Cari bab, materi, indikator..."
+                            class="w-full bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2.5 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                        <button id="clear-search" type="button" onclick="clearSearch()" title="Hapus pencarian"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Count & Legend Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1 animate-enter delay-300">
+            <p id="result-counter" class="text-xs sm:text-sm font-medium text-slate-600">
+                Menampilkan <span class="font-bold text-slate-900">30</span> dari 30 indikator soal
+            </p>
+            <div class="hidden sm:flex items-center gap-4 text-xs text-slate-500">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Mudah (10)
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span> Sedang (20)
+                </span>
+            </div>
+        </div>
+
+        <!-- DESKTOP VIEW: Clean Minimalist Table -->
+        <section class="hidden md:block bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden animate-enter delay-300 print-only-table">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/90 border-b border-slate-200/90 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-3.5 pl-5 pr-3 w-16 text-center">No</th>
+                            <th class="py-3.5 px-4 w-52">Bab & Materi</th>
+                            <th class="py-3.5 px-4">Indikator Pencapaian Kompetensi</th>
+                            <th class="py-3.5 px-4 w-48">Jenis Soal</th>
+                            <th class="py-3.5 pl-4 pr-5 w-28 text-center">Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="desktop-table-body" class="divide-y divide-slate-100 text-sm">
+                        <!-- Rendered dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MOBILE VIEW: Responsive Cards List -->
+        <section id="mobile-cards-list" class="md:hidden space-y-3 mobile-cards-container animate-enter delay-300">
+            <!-- Rendered dynamically via JS -->
+        </section>
+
+        <!-- Empty State when filter yields 0 results -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200/90 p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <h3 class="font-display font-bold text-slate-800 text-base">Indikator soal tidak ditemukan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                Tidak ada kisi-kisi yang cocok dengan kriteria pencarian atau filter saat ini. Silakan atur ulang filter untuk melihat semua soal.
+            </p>
+            <div class="pt-2">
+                <button type="button" onclick="resetAllFilters()"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-all cursor-pointer">
+                    Reset Semua Filter
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-4 border-t border-slate-200/70 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <p>© 2027 Kisi-Kisi Try Out / TKA SD/MI • Format ZenCBT (<span class="font-medium text-slate-500">IO-TKA-BINDO</span>)</p>
+        <p>Disusun berdasarkan pemetaan 30 butir soal literasi membaca.</p>
+    </footer>
+
+    <!-- Polite Toast Notification for Disabled Matematika Tab -->
+    <div id="toast-notification" role="status" aria-live="polite"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[92%] max-w-md">
+        <div class="bg-slate-900/95 backdrop-blur-md text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700/80 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <div class="flex-1 text-xs sm:text-sm">
+                <p class="font-semibold text-white">Kisi-Kisi Matematika Belum Aktif</p>
+                <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">
+                    Saat ini modul kisi-kisi mata pelajaran Matematika masih dalam tahap penyusunan dan belum tersedia.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // Dataset lengkap 30 soal Kisi-Kisi TKA Bahasa Indonesia SD/MI 2027 (ZenCBT)
+        const kisiKisiData = [
+            {
+                no: 1,
+                bab: "Teks Informasi",
+                materi: "Pemahaman Tekstual",
+                indikator: "Mengidentifikasi jenis sampah organik yang diolah menjadi pupuk kompos berdasarkan teks bacaan \"Gerakan Pilah Sampah di Lingkungan Sekolah\".",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 2,
+                bab: "Teks Informasi",
+                materi: "Pemahaman Tekstual",
+                indikator: "Menentukan waktu penyerahan sampah anorganik ke bank sampah berdasarkan teks bacaan.",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 3,
+                bab: "Teks Informasi",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menyimpulkan penyebab meningkatnya ketepatan murid dalam memilah sampah.",
+                tipe: "PG",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 4,
+                bab: "Teks Informasi",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menentukan beberapa simpulan yang tepat sesuai isi teks \"Gerakan Pilah Sampah di Lingkungan Sekolah\".",
+                tipe: "PGK",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 5,
+                bab: "Teks Informasi",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Mengevaluasi kebenaran 4 pernyataan terkait pengelolaan sampah dan kebiasaan murid berdasarkan teks.",
+                tipe: "MATRIKS",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 6,
+                bab: "Teks Informasi Non-Linear",
+                materi: "Pemahaman Tekstual",
+                indikator: "Mengidentifikasi syarat peserta yang diperbolehkan mendaftar pada \"Poster Pengumuman Lomba Membaca Nyaring SD/MI\".",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 7,
+                bab: "Teks Informasi Non-Linear",
+                materi: "Pemahaman Tekstual",
+                indikator: "Menentukan aspek penilaian dengan bobot tertinggi berdasarkan informasi pada poster lomba.",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 8,
+                bab: "Teks Informasi Non-Linear",
+                materi: "Pemahaman Inferensial",
+                indikator: "Memilih beberapa pernyataan yang sesuai dengan ketentuan pendaftaran, pelaksanaan, dan syarat lomba pada poster.",
+                tipe: "PGK",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 9,
+                bab: "Teks Informasi Non-Linear",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Menentukan tindakan persiapan yang tepat bagi calon peserta lomba kelas V berdasarkan informasi poster.",
+                tipe: "PGK",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 10,
+                bab: "Teks Informasi Non-Linear",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Menilai kebenaran 4 pernyataan studi kasus pendaftaran, kuota, bobot nilai, dan durasi lomba berdasarkan poster.",
+                tipe: "MATRIKS",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 11,
+                bab: "Teks Informasi & Grafik",
+                materi: "Pemahaman Tekstual",
+                indikator: "Membaca data jumlah buku yang dipinjam pada bulan Februari berdasarkan teks dan \"Grafik Jumlah Buku yang Dipinjam Murid\".",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 12,
+                bab: "Teks Informasi & Grafik",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menarik simpulan perkembangan peminjaman buku dari Januari hingga April berdasarkan grafik batang.",
+                tipe: "PG",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 13,
+                bab: "Teks Informasi & Grafik",
+                materi: "Pemahaman Tekstual",
+                indikator: "Mengidentifikasi beberapa jenis koleksi buku yang dapat dipinjam di perpustakaan madrasah sesuai teks.",
+                tipe: "PGK",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 14,
+                bab: "Teks Informasi & Grafik",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Memverifikasi kebenaran 4 pernyataan terkait selisih data grafik, jadwal kunjungan, dan tujuan program literasi.",
+                tipe: "MATRIKS",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 15,
+                bab: "Teks Informasi Kesehatan",
+                materi: "Pemahaman Tekstual",
+                indikator: "Menentukan durasi minimal menggosok tangan dengan sabun berdasarkan teks dan poster \"Urutan Mencuci Tangan Pakai Sabun dengan Benar\".",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 16,
+                bab: "Teks Informasi Kesehatan",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menjelaskan alasan mencuci tangan hanya dengan air tanpa sabun kurang efektif mengangkat kuman dan minyak.",
+                tipe: "PG",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 17,
+                bab: "Teks Informasi Kesehatan",
+                materi: "Pemahaman Tekstual",
+                indikator: "Memilih beberapa waktu penting untuk mencuci tangan pakai sabun yang disebutkan dalam bacaan.",
+                tipe: "PGK",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 18,
+                bab: "Teks Informasi Kesehatan",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Mengevaluasi kebenaran 4 pernyataan mengenai langkah-langkah dan manfaat mencuci tangan pakai sabun.",
+                tipe: "MATRIKS",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 19,
+                bab: "Teks Fiksi Realistis",
+                materi: "Pemahaman Tekstual",
+                indikator: "Mengidentifikasi tindakan tokoh Alya pada pagi hari ulang tahun ibunya dalam cerita \"Rangkaian Bunga Melati untuk Ibu\".",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 20,
+                bab: "Teks Fiksi Realistis",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menyimpulkan watak tokoh Alya berdasarkan tindakannya dalam cerita.",
+                tipe: "PG",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 21,
+                bab: "Teks Fiksi Realistis",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menafsirkan makna ungkapan 'wajahnya berbinar haru' sesuai konteks cerita.",
+                tipe: "PG",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 22,
+                bab: "Teks Fiksi Realistis",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Menilai kebenaran 4 pernyataan terkait latar waktu, alur cerita, dan amanat kisah \"Rangkaian Bunga Melati untuk Ibu\".",
+                tipe: "MATRIKS",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 23,
+                bab: "Teks Fiksi Lingkungan",
+                materi: "Pemahaman Tekstual",
+                indikator: "Mengidentifikasi penyebab rusaknya jembatan bambu di Desa Sukamaju pada cerita \"Gotong Royong Memperbaiki Jembatan Bambu\".",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 24,
+                bab: "Teks Fiksi Lingkungan",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menyimpulkan nilai kebersamaan dan pembagian peran warga Desa Sukamaju saat kerja bakti.",
+                tipe: "PG",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 25,
+                bab: "Teks Fiksi Lingkungan",
+                materi: "Pemahaman Tekstual",
+                indikator: "Menentukan beberapa peristiwa yang terjadi pada keesokan paginya setelah hujan deras sesuai isi cerita.",
+                tipe: "PGK",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 26,
+                bab: "Teks Fiksi Lingkungan",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Mengevaluasi kebenaran 4 pernyataan tentang tujuan, waktu selesai, bahan perbaikan, dan nilai keteladanan gotong royong.",
+                tipe: "MATRIKS",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 27,
+                bab: "Teks Fabel",
+                materi: "Pemahaman Tekstual",
+                indikator: "Menjelaskan penyebab akar wortel milik Tupai membusuk berdasarkan cerita fabel \"Kebun Wortel Kura-Kura dan Tupai\".",
+                tipe: "PG",
+                kesulitan: "Mudah"
+            },
+            {
+                no: 28,
+                bab: "Teks Fabel",
+                materi: "Pemahaman Inferensial",
+                indikator: "Menentukan pesan moral (amanat) dari perbandingan cara merawat tanaman antara Kura-kura dan Tupai.",
+                tipe: "PG",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 29,
+                bab: "Teks Fabel",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Memilih beberapa sikap terpuji yang ditunjukkan oleh tokoh Kura-kura dalam cerita fabel.",
+                tipe: "PGK",
+                kesulitan: "Sedang"
+            },
+            {
+                no: 30,
+                bab: "Teks Fabel",
+                materi: "Evaluasi & Apresiasi",
+                indikator: "Menilai kebenaran 4 pernyataan perbandingan perilaku dan hasil panen tokoh Kura-kura dan Tupai.",
+                tipe: "MATRIKS",
+                kesulitan: "Sedang"
+            }
+        ];
+
+        // State Filter
+        let currentTypeFilter = 'ALL';
+        let toastTimeout = null;
+
+        // Helper: Badge Jenis Soal dengan Ikon Khusus
+        function getQuestionTypeBadge(tipe) {
+            if (tipe === 'PG') {
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/70 whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="4" fill="currentColor" />
+                        </svg>
+                        Pilihan Ganda
+                    </span>
+                `;
+            } else if (tipe === 'PGK') {
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70 whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect x="3" y="3" width="18" height="18" rx="4" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12l2.5 2.5L16 9" />
+                        </svg>
+                        PG Kompleks
+                    </span>
+                `;
+            } else {
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70 whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                        Benar / Salah
+                    </span>
+                `;
+            }
+        }
+
+        // Helper: Badge Tingkat Kesulitan
+        function getDifficultyBadge(level) {
+            if (level === 'Mudah') {
+                return `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50/90 text-emerald-700 border border-emerald-200/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Mudah
+                    </span>
+                `;
+            } else {
+                return `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50/90 text-amber-700 border border-amber-200/70">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        Sedang
+                    </span>
+                `;
+            }
+        }
+
+        // Render Data ke Desktop Table & Mobile Cards
+        function renderKisiKisi(data) {
+            const desktopBody = document.getElementById('desktop-table-body');
+            const mobileList = document.getElementById('mobile-cards-list');
+            const emptyState = document.getElementById('empty-state');
+            const resultCounter = document.getElementById('result-counter');
+
+            resultCounter.innerHTML = `Menampilkan <span class="font-bold text-slate-900">${data.length}</span> dari ${kisiKisiData.length} indikator soal`;
+
+            if (data.length === 0) {
+                desktopBody.innerHTML = '';
+                mobileList.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Render Desktop Rows
+            desktopBody.innerHTML = data.map((item, idx) => {
+                const delay = Math.min(idx * 25, 450); // Staggered animation cap
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors item-animate group" style="animation-delay: ${delay}ms">
+                        <td class="py-4 pl-5 pr-3 text-center align-top">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-display font-bold text-xs group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                ${item.no}
+                            </span>
+                        </td>
+                        <td class="py-4 px-4 align-top">
+                            <div class="font-semibold text-slate-800 text-xs leading-snug">${item.bab}</div>
+                            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                                <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+                                ${item.materi}
+                            </div>
+                        </td>
+                        <td class="py-4 px-4 align-top text-slate-700 text-[13.5px] leading-relaxed">
+                            ${item.indikator}
+                        </td>
+                        <td class="py-4 px-4 align-top">
+                            ${getQuestionTypeBadge(item.tipe)}
+                        </td>
+                        <td class="py-4 pl-4 pr-5 text-center align-top">
+                            ${getDifficultyBadge(item.kesulitan)}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render Mobile Cards
+            mobileList.innerHTML = data.map((item, idx) => {
+                const delay = Math.min(idx * 30, 450);
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs space-y-3 item-animate" style="animation-delay: ${delay}ms">
+                        <!-- Card Header: Number + Type Badge + Difficulty -->
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white font-display font-bold text-xs shrink-0">
+                                    ${item.no}
+                                </span>
+                                ${getQuestionTypeBadge(item.tipe)}
+                            </div>
+                            ${getDifficultyBadge(item.kesulitan)}
+                        </div>
+
+                        <!-- Bab & Materi Meta -->
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span class="font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
+                                ${item.bab}
+                            </span>
+                            <span class="text-slate-400">•</span>
+                            <span class="font-medium text-slate-500">
+                                ${item.materi}
+                            </span>
+                        </div>
+
+                        <!-- Indikator Soal -->
+                        <p class="text-[13px] text-slate-700 leading-relaxed">
+                            ${item.indikator}
+                        </p>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Set Active Filter Jenis Soal
+        function setTypeFilter(type) {
+            currentTypeFilter = type;
+
+            // Update button active styles
+            document.querySelectorAll('.filter-type-btn').forEach(btn => {
+                const btnType = btn.getAttribute('data-filter-type');
+                if (btnType === type) {
+                    btn.className = 'filter-type-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-all shrink-0 flex items-center gap-1.5 cursor-pointer shadow-2xs';
+                } else {
+                    btn.className = 'filter-type-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0 flex items-center gap-1.5 cursor-pointer';
+                }
+            });
+
+            applyFilters();
+        }
+
+        // Apply Combined Filters (Type + Difficulty + Search)
+        function applyFilters() {
+            const difficultyVal = document.getElementById('difficulty-filter').value;
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            const query = searchInput.value.trim().toLowerCase();
+
+            // Toggle clear search button
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            const filtered = kisiKisiData.filter(item => {
+                const matchType = currentTypeFilter === 'ALL' || item.tipe === currentTypeFilter;
+                const matchDiff = difficultyVal === 'ALL' || item.kesulitan === difficultyVal;
+                const matchQuery = query === '' ||
+                    item.bab.toLowerCase().includes(query) ||
+                    item.materi.toLowerCase().includes(query) ||
+                    item.indikator.toLowerCase().includes(query) ||
+                    String(item.no) === query;
+
+                return matchType && matchDiff && matchQuery;
+            });
+
+            renderKisiKisi(filtered);
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = '';
+            searchInput.focus();
+            applyFilters();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('difficulty-filter').value = 'ALL';
+            document.getElementById('search-input').value = '';
+            setTypeFilter('ALL');
+        }
+
+        // Handle Disabled Matematika Tab Click (Polite Toast)
+        function handleMathTabClick() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3400);
+        }
+
+        // Download self-contained index.html file
+        function downloadHTML() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                console.error('Gagal mengunduh file:', e);
+            }
+        }
+
+        // Initialize on Page Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderKisiKisi(kisiKisiData);
+        });
+    </script>
+</body>
+</html>
